@@ -39,8 +39,7 @@ const values = [
 // Facts confirmed by Macar on 23/11/2026 (plan 2026-11-23-corrections-audit-seo-geo, task 12).
 const howWeWork = [
     "Une visite sur place avant tout chiffrage.",
-    "Un devis détaillé et gratuit, valable 30 jours.",
-    "Un paiement réparti sur le chantier : 5 % à la signature, 40 % au début des travaux, 45 % en cours de chantier et 10 % à la fin.",
+    "Un devis gratuit, détaillé poste par poste.",
     "L'échafaudage, quand il en faut un, est toujours chiffré à part dans le devis.",
     "Les urgences sont prises en charge en journée, du lundi au vendredi.",
 ];
@@ -119,7 +118,8 @@ export default function about() {
                                 <li><TextLink href="/services/toiture">Toiture</TextLink>, y compris les travaux après un sinistre</li>
                             </ul>
                             <p className="mt-4 leading-loose">
-                                Nous travaillons pour des particuliers, des propriétaires bailleurs, des syndics et des copropriétés. Voir aussi nos{" "}
+                                Nous travaillons pour des particuliers, des propriétaires bailleurs, des{" "}
+                                <TextLink underline href="/syndics-et-coproprietes">syndics et des copropriétés</TextLink>. Voir aussi nos{" "}
                                 <TextLink href="/zones">zones desservies</TextLink>.
                             </p>
                         </div>

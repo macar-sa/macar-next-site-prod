@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Separator } from "@heroui/react/separator";
-import { ExternalLink } from "lucide-react";
+import { Card } from "@heroui/react/card";
+import { Clock, ExternalLink, MapPin } from "lucide-react";
 import { notFound } from "next/navigation";
 import Screen from "@/app/_components/screen";
-import { MainHeading } from "@/app/_components/textStyles";
+import HeroWithPhoto from "@/app/_components/HeroWithPhoto";
+import { GoogleRating } from "@/app/_components/GoogleRating";
+import { IconBadge } from "@/app/_components/IconBadge";
+import { MainHeading, SecondHeading } from "@/app/_components/textStyles";
 import { ButtonLink, TextLink } from "@/app/_components/links";
 import { CallButton } from "@/app/_components/CallButton";
 import { ServiceCard } from "@/app/_components/ServiceCard";
@@ -56,6 +59,8 @@ export default async function ZonePage({
   // No generic fallback: a zone without its own text fails the static build.
   const body = intros[zone.slug];
   if (!body) throw new Error(`Texte manquant pour la zone ${zone.slug} (zones/[slug]/intros.ts)`);
+  // First paragraph next to the photo, the others below it (data-zone-text: read by the e2e tests).
+  const [lead, ...paragraphs] = body.split("\n\n");
 
   // Set on a district (Laeken), and districts of this commune (Bruxelles-Ville).
   const parent = zone.partOf ? getZone(zone.partOf) : undefined;
@@ -87,74 +92,87 @@ export default async function ZonePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localServiceJsonLd) }}
       />
       <main className="flex min-h-screen flex-col">
-        <Screen name="zone-hero" customClassesInner="text-left" animate={false}>
-          <div className="lg:mt-16 max-w-3xl xl:max-w-4xl">
-            <MainHeading>
-              <h1 className="leading-tight">
-                Rénovation, plomberie, électricité et toiture à {zone.name}
-              </h1>
-            </MainHeading>
-            {/* Buttons before the long introduction, so a phone shows them in the first screen. */}
-            <div className="mt-6 flex flex-wrap gap-4">
-              <CallButton />
-              <ButtonLink href="/#contact" variant="tertiary">Demander un devis gratuit</ButtonLink>
-            </div>
-            <div className="mt-8 flex flex-col gap-4 text-base lg:text-lg text-muted leading-relaxed lg:leading-7">
-              {body.split("\n\n").map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {districts.map((d) => (
-                <p key={d.slug}>
-                  Voir aussi notre page{" "}
-                  <TextLink underline href={`/zones/${d.slug}`}>{`${d.name} (${d.postal})`}</TextLink>.
-                </p>
-              ))}
-            </div>
+        <HeroWithPhoto
+          name="zone-hero"
+          photo={{ src: "/blog/toiture-cover.jpg", alt: "Couvreur qui pose des ardoises sur le toit d'une maison de ville" }}
+        >
+          <MainHeading>
+            <h1 className="leading-tight">
+              Rénovation, plomberie, électricité et toiture à {zone.name}
+            </h1>
+          </MainHeading>
+          {/* Buttons before the long introduction, so a phone shows them in the first screen. */}
+          <div className="mt-6 flex flex-wrap gap-4">
+            <CallButton />
+            <ButtonLink href="/#contact" variant="tertiary">Demander un devis gratuit</ButtonLink>
           </div>
-        </Screen>
+          <p className="mt-4 text-sm">
+            <GoogleRating />
+          </p>
+          <div className="mt-8 flex flex-col gap-4 text-base lg:text-lg text-muted leading-relaxed lg:leading-7">
+            <p data-zone-text>{lead}</p>
+            {districts.map((d) => (
+              <p key={d.slug}>
+                Voir aussi notre page{" "}
+                <TextLink underline href={`/zones/${d.slug}`}>{`${d.name} (${d.postal})`}</TextLink>.
+              </p>
+            ))}
+          </div>
+        </HeroWithPhoto>
+
+        {paragraphs.length > 0 && (
+          <Screen name="zone-text" customClassesInner="text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-12 text-base text-muted leading-relaxed">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph} data-zone-text>{paragraph}</p>
+              ))}
+            </div>
+          </Screen>
+        )}
 
         {zone.headquarters && (
           <Screen name="zone-headquarters" customClassesInner="text-left">
-            <div className="w-full max-w-full">
-              <Separator className="mb-8" />
-              <h2 className="mb-4 text-sm font-medium text-muted">Notre siège à {zone.name}</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl text-base">
-                <div>
-                  <p className="font-medium">Adresse</p>
-                  <p className="mt-2 text-muted">
+            <SecondHeading>
+              <h2>Notre siège à {zone.name}</h2>
+            </SecondHeading>
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Card>
+                <IconBadge icon={MapPin} />
+                <Card.Header>
+                  <Card.Title>Adresse</Card.Title>
+                  <Card.Description>
                     {address.streetAddress} <br />
                     B-{address.postalCode} Bruxelles/Brussel
-                  </p>
-                  <p className="mt-2 text-sm">
-                    <TextLink
-                      href={hasMap}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="gap-1"
-                    >
-                      Voir sur Google Maps
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden />
-                    </TextLink>
-                  </p>
-                </div>
-                <div>
-                  <p className="font-medium">Horaires</p>
-                  <p className="mt-2 text-muted">
+                  </Card.Description>
+                </Card.Header>
+                <Card.Footer>
+                  <TextLink href={hasMap} target="_blank" rel="noopener noreferrer" className="gap-1 text-sm">
+                    Voir sur Google Maps
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden />
+                  </TextLink>
+                </Card.Footer>
+              </Card>
+              <Card>
+                <IconBadge icon={Clock} />
+                <Card.Header>
+                  <Card.Title>Horaires</Card.Title>
+                  <Card.Description>
                     Lun-Ven · {weekdays.opens}-{weekdays.closes} <br />
                     Sam-Dim · Fermé
-                  </p>
-                </div>
-              </div>
+                  </Card.Description>
+                </Card.Header>
+              </Card>
             </div>
           </Screen>
         )}
 
         <Screen name="zone-services" customClassesInner="text-left">
           <div className="w-full max-w-full">
-            <Separator className="mb-8" />
-            <h2 className="mb-4 text-sm font-medium text-muted">Nos services à {zone.name}</h2>
+            <SecondHeading>
+              <h2>Nos services à {zone.name}</h2>
+            </SecondHeading>
             <nav
-              className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+              className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
               aria-label={`Services Macar à ${zone.name}`}
             >
               {services.map((s) => (
@@ -173,9 +191,10 @@ export default async function ZonePage({
 
         <Screen name="zone-other-zones" customClassesInner="text-left">
           <div className="w-full max-w-full pb-8">
-            <Separator className="mb-8" />
-            <h2 className="mb-4 text-sm font-medium text-muted">Autres zones desservies à Bruxelles</h2>
-            <div className="flex flex-wrap gap-2">
+            <SecondHeading>
+              <h2>Autres zones desservies à Bruxelles</h2>
+            </SecondHeading>
+            <div className="mt-8 flex flex-wrap gap-2">
               {communes
                 .filter((c) => c.slug !== zone.slug)
                 .map((c) => (

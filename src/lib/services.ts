@@ -186,7 +186,6 @@ const plomberieDetailCategories: DetailCategory[] = [
       "Protection du sol, démontage meubles de cuisine élément par élément, pieds en bois provisoires pour sécuriser plan de travail en granit",
       "Évacuation et mise en conteneur des déchets (dalles, anciennes canalisations, chaudière, etc.)",
       "Ouverture et fermeture mur (blocs ytong, goldband, ou panneaux bois marin avec cadre et kit joint pour accès futur)",
-      "Prestations en régie (tarif horaire par homme, déplacement par véhicule) pour travaux complexes ou imprévus",
     ],
   },
 ];
@@ -197,7 +196,7 @@ const electriciteDetailCategories: DetailCategory[] = [
     items: [
       "Remplacement total du tableau électrique avec mise en conformité : interrupteurs différentiels (IV 40A 0,3A, 0,03A ou 30 mA, 300 mA), disjoncteurs (20A III ou 25A pour cuisine, 16A ou 20A pour circuits), fourniture et pose du tableau",
       "Saignée depuis le tableau vers le sol, vers le faux plafond dans le hall et mur et plafond dans chaque pièce, fermeture des saignées avec finitions",
-      "Réalisation, plan du circuit et mise en conformité par un organisme agréé ; certificat de conformité (à la charge du client si précisé)",
+      "Mise en conformité du tableau et des circuits, avec plan ; contrôle de l'installation par un organisme agréé",
       "Vérification de plusieurs points : interrupteurs, prises et petit tableau électrique dans la toilette ou les pièces",
     ],
   },
@@ -266,10 +265,9 @@ const electriciteDetailCategories: DetailCategory[] = [
     ],
   },
   {
-    title: "Chantier et remarques",
+    title: "Chantier",
     items: [
-      "Installation du chantier et protection du sol (et des mobiliers) ; finitions autour des interrupteurs, prises, appliques et autres non comprises dans le prix (à préciser au devis)",
-      "Vu l'état de l'installation électrique, les réparations ne sont pas couvertes par une garantie (mention possible au devis)",
+      "Installation du chantier et protection du sol et des meubles",
     ],
   },
 ];
@@ -287,7 +285,6 @@ const toitureDetailCategories: DetailCategory[] = [
     items: [
       "Installation du chantier : pose d'un échafaudage (avant, arrière, colonnes), lift (monte-charge), conteneur (déchets normaux ou asbest), toilette de chantier",
       "Pose d'échafaudages tubulaires multidirectionnels partant du sol avec filet au dernier palier",
-      "Démarches administratives auprès de la commune-police (réservation emplacement, interdiction stationnement, autorisation échafaudages sur trottoir) à la charge du client",
     ],
   },
   {
@@ -334,7 +331,6 @@ const toitureDetailCategories: DetailCategory[] = [
       "Réparation autour du velux : enlèvement des tuiles ou ardoises côté gauche et droite, pose de plomb, remise en place des tuiles ou ardoises, remplacement des endommagées",
       "Joue de lucarne : fourniture et pose d'ardoises Alterna gris foncé, revêtement en zinc naturel ou ALU sur les joues de lucarne",
       "Réalisation d'un chien-assis (lucarne) ; jonction joue lucarne et versant : noquets en plomb tuile par tuile",
-      "Les finitions intérieures des velux ne sont pas comprises dans le prix",
     ],
   },
   {
@@ -360,7 +356,7 @@ const toitureDetailCategories: DetailCategory[] = [
     items: [
       "Enlèvement du plomb sur toit mitoyen, pose du nouveau plomb (fixations fix all) et finitions",
       "Démontage du solin existant, découpe EPDM ou derbygum endommagé, remplacement par EPDM Resitrix ; pose du nouveau solin en zinc naturel, fixation et kit joint",
-      "Pose du zinc naturel en forme de U sur le bord de la corniche (tout le long avec arrondis) ; pose du plomb sur un couvre-mur (geste commercial possible)",
+      "Pose du zinc naturel en forme de U sur le bord de la corniche (tout le long avec arrondis) ; pose du plomb sur un couvre-mur",
     ],
   },
   {
@@ -376,7 +372,6 @@ const toitureDetailCategories: DetailCategory[] = [
     items: [
       "Fourniture et pose d'une nouvelle coupole (sortie de toiture) Skylux ou coupole toit plat avec dôme double parois bombé acrylique (PVC 20/00 Energy Profit, OUVRANT manuel avec manivelle)",
       "Fourniture et pose de verrières en polycarbonate ; enlèvement des plexis existants, pose de nouveaux plexis polyclear à 4 parois",
-      "Habillage intérieur des coupoles non compris",
     ],
   },
   {

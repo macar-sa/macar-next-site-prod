@@ -1,6 +1,6 @@
 import { Separator } from "@heroui/react/separator";
 import Screen from "./screen";
-import { MainHeading, SecondHeading } from "./textStyles";
+import { MainHeading } from "./textStyles";
 import { ButtonLink, TextLink } from "./links";
 import { ServiceCard } from "./ServiceCard";
 import ServiceSection from "./ServiceSection";
@@ -8,8 +8,8 @@ import { Breadcrumbs } from "./jsonld";
 import { services, type ServiceItem } from "@/lib/services";
 import { pickZones } from "@/lib/seo/communes";
 import { LOCAL_BUSINESS_ID, serviceId } from "@/lib/seo/localBusiness";
-import { ContactForm } from "@/components/contact_form";
-import { CallButton, PHONE_HREF, PHONE_LABEL } from "./CallButton";
+import QuoteSection from "./QuoteSection";
+import { CallButton } from "./CallButton";
 
 const baseUrl = "https://www.macar.be";
 
@@ -86,26 +86,7 @@ export default function ServiceDetailBody({
           </div>
         </Screen>
 
-        <Screen name="service-contact" id="contact" customClassesInner="text-left">
-          <div className="grid md:grid-cols-5 gap-8">
-            <div className="md:col-span-2">
-              <SecondHeading>
-                <h2>Demander un devis gratuit</h2>
-              </SecondHeading>
-              <p className="mt-6 text-base text-muted leading-relaxed">
-                Décrivez votre projet dans le formulaire, nous revenons vers vous pour en parler.
-              </p>
-              <p className="mt-6 text-base">
-                Vous préférez appeler ?{" "}
-                <TextLink href={PHONE_HREF}>{PHONE_LABEL}</TextLink>
-              </p>
-              <p className="mt-1 text-sm text-muted">Du lundi au vendredi, de 8 h à 17 h.</p>
-            </div>
-            <div className="md:col-span-3">
-              <ContactForm />
-            </div>
-          </div>
-        </Screen>
+        <QuoteSection intro="Décrivez votre projet dans le formulaire, nous revenons vers vous pour en parler." />
 
         <Screen name="other-services" customClassesInner="text-left">
           <div className="w-full max-w-full">
@@ -119,6 +100,10 @@ export default function ServiceDetailBody({
                 <ServiceCard key={s.id} href={`/services/${s.id}`} image={s.image} title={s.title} />
               ))}
             </nav>
+            <p className="mt-6 text-sm text-muted">
+              Vous gérez un immeuble ? Voir nos{" "}
+              <TextLink underline href="/syndics-et-coproprietes">travaux pour syndics et copropriétés</TextLink>.
+            </p>
           </div>
         </Screen>
 

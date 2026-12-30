@@ -152,11 +152,9 @@ test.describe("règles éditoriales des articles", () => {
     ];
     for (const href of hrefs) {
       await open(page, href);
-      // "devis valable 30 jours" is a Macar fact and stays.
       // Official deadlines quoted on purpose: the month to contest the 6 % VAT mention and
       // Renolution's twelve months after the final invoice.
       const text = (await page.locator("article").innerText())
-        .replace(/valable\s+30\s+jours/gi, "")
         .replace(/un mois pour (la )?contester/gi, "")
         .replace(/douze mois qui suivaient la dernière facture/gi, "");
       for (const rule of rules) expect(text, `${href} : ${rule}`).not.toMatch(rule);
