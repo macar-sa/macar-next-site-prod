@@ -11,9 +11,9 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({ title: "Couvreur à Bruxelles | Macar", description: "Toiture en tuiles, toit plat Derbigum/EPDM, velux, corniches et gouttières zinc à Bruxelles. Devis gratuit.", path: "/services/toiture" }),
 };
 
-// Roofing ad landing page: Bruxelles-Ville (headquarters) first, then the communes whose page
-// describes roofing work.
-const TOITURE_ZONES = ["bruxelles-ville", "uccle", "woluwe-saint-pierre", "evere", "schaerbeek", "ixelles"];
+// Roofing ad landing page: Bruxelles-Ville and Laeken (headquarters) first, then the communes whose
+// page describes roofing work.
+const TOITURE_ZONES = ["bruxelles-ville", "laeken", "uccle", "woluwe-saint-pierre", "evere", "schaerbeek", "ixelles"];
 
 export default function ToiturePage() {
   return (

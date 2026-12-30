@@ -20,6 +20,7 @@ export const PAGES = [
   { slug: "zones-uccle", path: "/zones/uccle" },
   { slug: "zones-bruxelles-ville", path: "/zones/bruxelles-ville" },
   { slug: "zones-auderghem", path: "/zones/auderghem" },
+  { slug: "zones-laeken", path: "/zones/laeken" },
   { slug: "not-found", path: "/page-introuvable-harness" },
 ];
 
