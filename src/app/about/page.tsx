@@ -119,7 +119,8 @@ export default function about() {
                                 <li><TextLink href="/services/toiture">Toiture</TextLink>, y compris les travaux après un sinistre</li>
                             </ul>
                             <p className="mt-4 leading-loose">
-                                Nous travaillons pour des particuliers, des propriétaires bailleurs, des syndics et des copropriétés. Voir aussi nos{" "}
+                                Nous travaillons pour des particuliers, des propriétaires bailleurs, des{" "}
+                                <TextLink underline href="/syndics-et-coproprietes">syndics et des copropriétés</TextLink>. Voir aussi nos{" "}
                                 <TextLink href="/zones">zones desservies</TextLink>.
                             </p>
                         </div>

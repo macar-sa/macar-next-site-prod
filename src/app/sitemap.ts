@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/services/plomberie"),
     page("/services/electricite"),
     page("/services/toiture"),
+    page("/syndics-et-coproprietes"),
     page("/job"),
     page("/zones"),
     ...zones.map((z) => page(`/zones/${z.slug}`)),

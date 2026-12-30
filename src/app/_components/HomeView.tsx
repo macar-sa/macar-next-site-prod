@@ -140,6 +140,10 @@ export default function HomeView({ faq }: { faq: FaqItem[] }) {
               Retrouvez le détail des prestations par domaine sur notre{" "}
               <TextLink underline href="/services">page Services</TextLink>.
             </p>
+            <p className="mt-2 text-sm text-muted">
+              Vous gérez un immeuble ? Voir nos{" "}
+              <TextLink underline href="/syndics-et-coproprietes">travaux pour syndics et copropriétés</TextLink>.
+            </p>
             <div className="mt-10 flex flex-col gap-3 w-fit">
               <ButtonLink href="/#contact" fullWidth>
                 Commencez votre projet !
