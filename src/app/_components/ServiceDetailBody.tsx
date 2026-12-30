@@ -6,16 +6,16 @@ import { ServiceCard } from "./ServiceCard";
 import ServiceSection from "./ServiceSection";
 import { Breadcrumbs } from "./jsonld";
 import { services, type ServiceItem } from "@/lib/services";
-import { pickCommunes } from "@/lib/seo/communes";
+import { pickZones } from "@/lib/seo/communes";
 import { LOCAL_BUSINESS_ID, serviceId } from "@/lib/seo/localBusiness";
 import { ContactForm } from "@/components/contact_form";
 import { CallButton, PHONE_HREF, PHONE_LABEL } from "./CallButton";
 
 const baseUrl = "https://www.macar.be";
 
-// Communes linked at the bottom of a service page, in this order: Bruxelles-Ville first
-// (headquarters in Laeken), then pages with a written introduction.
-const DEFAULT_ZONE_SLUGS = ["bruxelles-ville", "uccle", "schaerbeek", "ixelles"] as const;
+// Zones linked at the bottom of a service page, in this order: Bruxelles-Ville and Laeken first
+// (headquarters), then other communes.
+const DEFAULT_ZONE_SLUGS = ["bruxelles-ville", "laeken", "uccle", "schaerbeek", "ixelles"] as const;
 
 // Service pages are Google Ads landing pages: a call button at the top and the contact form on
 // the page itself (id "contact", so the page's own #contact links stay on the page).
@@ -32,7 +32,7 @@ export default function ServiceDetailBody({
 }) {
   const pageUrl = `${baseUrl}/services/${service.id}`;
   const otherServices = services.filter((s) => s.id !== service.id);
-  const linkedCommunes = pickCommunes(zoneSlugs);
+  const linkedZones = pickZones(zoneSlugs);
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -127,7 +127,7 @@ export default function ServiceDetailBody({
             <Separator className="mb-8" />
             <h2 className="mb-4 text-sm font-medium text-muted">Intervention à Bruxelles</h2>
             <div className="flex flex-wrap gap-2">
-              {linkedCommunes.map((c) => (
+              {linkedZones.map((c) => (
                 <ButtonLink key={c.slug} href={`/zones/${c.slug}`} variant="tertiary" size="sm">
                   {c.name}
                 </ButtonLink>

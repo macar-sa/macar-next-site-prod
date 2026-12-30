@@ -8,6 +8,9 @@ const SLUGS = [
   "molenbeek-saint-jean", "ganshoren", "koekelberg", "berchem-sainte-agathe",
   "auderghem", "watermael-boitsfort", "saint-josse-ten-noode",
 ];
+// Laeken has its own page but is a district of Bruxelles-Ville, not a 20th commune.
+const ALL_SLUGS = [...SLUGS, "laeken"];
+const introText = async (page) => (await page.locator("main section").first().locator("p").allInnerTexts()).join(" ");
 
 test.beforeEach(async ({ context, baseURL }) => prepare(context, baseURL));
 
@@ -56,11 +59,11 @@ const vocabulary = (text, name) => {
 test("chaque commune a son texte, et les textes diffèrent", async ({ page }) => {
   test.setTimeout(120_000);
   const intros = [];
-  for (const slug of SLUGS) {
+  for (const slug of ALL_SLUGS) {
     const response = await page.goto(`/zones/${slug}`);
     expect(response.status(), slug).toBe(200);
     const name = await page.locator("main h1").innerText();
-    const text = await page.locator("main p").first().innerText();
+    const text = await introText(page);
     expect(words(text).length, `${slug} : nombre de mots`).toBeGreaterThanOrEqual(120);
     intros.push({ slug, vocab: vocabulary(text, name.replace(/^.* à /, "")) });
   }
@@ -74,14 +77,15 @@ test("chaque commune a son texte, et les textes diffèrent", async ({ page }) =>
   }
 });
 
-test("19 communes dans le sitemap et llms.txt", async ({ request }) => {
+test("19 communes et Laeken dans le sitemap et llms.txt", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const inSitemap = new Set(xml.match(/https:\/\/www\.macar\.be\/zones\/[a-z-]+/g));
-  expect(inSitemap.size).toBe(19);
+  expect(inSitemap.size).toBe(20);
+  for (const slug of ALL_SLUGS) expect(xml).toContain(`<loc>https://www.macar.be/zones/${slug}</loc>`);
   const llms = await (await request.get("/llms.txt")).text();
   const inLlms = new Set(llms.match(/\/zones\/[a-z-]+/g));
-  expect(inLlms.size).toBe(19);
-  for (const slug of SLUGS) expect(llms).toContain(`/zones/${slug})`);
+  expect(inLlms.size).toBe(20);
+  for (const slug of ALL_SLUGS) expect(llms).toContain(`/zones/${slug})`);
 });
 
 // Phase 2 review: wording that claimed unchecked facts, work Macar does not list, or legal effects
@@ -98,9 +102,76 @@ test("textes des communes : ni affirmation non vérifiée ni effet légal prése
     /impose aussi/i,
     /ancienne église villageoise, la vieille église/i,
   ];
-  for (const slug of SLUGS) {
+  for (const slug of ALL_SLUGS) {
     await page.goto(`/zones/${slug}`);
-    const text = await page.locator("main p").first().innerText();
+    const text = await introText(page);
     for (const rule of forbidden) expect(text, `${slug} : ${rule}`).not.toMatch(rule);
   }
+});
+
+// Laeken (plan 2026-12-30-page-laeken): the district of the headquarters.
+test("Laeken : titre, description, canonique et fil d'Ariane", async ({ page }) => {
+  const response = await page.goto("/zones/laeken");
+  expect(response.status()).toBe(200);
+  await expect(page.locator("h1")).toHaveText("Rénovation, plomberie, électricité et toiture à Laeken");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Laeken \(1020\)/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.macar.be/zones/laeken");
+  const crumbs = (await jsonLd(page)).find((n) => n["@type"] === "BreadcrumbList");
+  expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Accueil", "Zones", "Laeken"]);
+});
+
+test("Laeken : rénovation d'appartement, fuite de toiture et urgences en journée", async ({ page }) => {
+  await open(page, "/zones/laeken");
+  const text = await introText(page);
+  expect(text).toMatch(/dans un appartement, nous faisons la rénovation complète/i);
+  expect(text).toMatch(/fuite de toiture/i);
+  expect(text).toMatch(/en journée, du lundi au vendredi/i);
+  expect(text).toMatch(/syndics et les copropriétés/i);
+  expect(text).not.toMatch(/[—–]/);
+});
+
+test("bloc siège : sur Laeken seulement", async ({ page }) => {
+  await open(page, "/zones/laeken");
+  const main = page.locator("main");
+  await expect(main.getByRole("heading", { name: "Notre siège à Laeken" })).toBeVisible();
+  await expect(main).toContainText("Avenue Prudent Bols, 43");
+  await expect(main).toContainText("08:00-17:00");
+  const map = main.getByRole("link", { name: "Voir sur Google Maps" });
+  await expect(map).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/place\/Macar/);
+  await expect(map).toHaveAttribute("rel", /noopener/);
+  for (const slug of ["ixelles", "bruxelles-ville"]) {
+    await open(page, `/zones/${slug}`);
+    await expect(main.getByRole("heading", { name: /Notre siège/ }), slug).toHaveCount(0);
+  }
+});
+
+test("données structurées : Laeken est un lieu de Bruxelles-Ville, pas une ville", async ({ page }) => {
+  const zoneService = async () => (await jsonLd(page)).find((n) => n["@type"] === "Service" && n.url?.includes("/zones/"));
+  await open(page, "/zones/laeken");
+  expect((await zoneService()).areaServed).toEqual({
+    "@type": "Place",
+    name: "Laeken",
+    containedInPlace: { "@type": "City", name: "Bruxelles-Ville" },
+  });
+  await open(page, "/zones/ixelles");
+  expect((await zoneService()).areaServed).toEqual({ "@type": "City", name: "Ixelles" });
+});
+
+test("/zones : Laeken à part des 19 communes", async ({ page }) => {
+  await open(page, "/zones");
+  const lists = page.locator("main section").nth(1);
+  const headings = await lists.locator("h2").allInnerTexts();
+  expect(headings).toEqual(["Communes de la Région de Bruxelles-Capitale", "Le quartier de notre siège, à Bruxelles-Ville"]);
+  // The group of links right under each heading.
+  const under = (heading) =>
+    lists.getByRole("heading", { name: heading }).locator("xpath=following-sibling::div[1]")
+      .locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(await under(headings[0])).toEqual(SLUGS.map((slug) => `/zones/${slug}`));
+  expect(await under(headings[1])).toEqual(["/zones/laeken"]);
+});
+
+test("Bruxelles-Ville renvoie vers Laeken sans répéter son texte", async ({ page }) => {
+  await open(page, "/zones/bruxelles-ville");
+  await expect(page.locator("main section").first().getByRole("link", { name: "Laeken (1020)" })).toHaveAttribute("href", "/zones/laeken");
+  await expect(page.locator("main")).not.toContainText("plateau du Heysel");
 });

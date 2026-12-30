@@ -20,7 +20,7 @@ Macar intervient partout en Belgique, et avant tout à Bruxelles, où l'entrepri
 
 Pages dédiées par commune bruxelloise :
 
-- [Bruxelles-Ville](https://www.macar.be/zones/bruxelles-ville) : 1000, et 1020 Laeken où se trouve le siège
+- [Bruxelles-Ville](https://www.macar.be/zones/bruxelles-ville) : 1000, 1020, 1120 et 1130
 - [Uccle](https://www.macar.be/zones/uccle)
 - [Schaerbeek](https://www.macar.be/zones/schaerbeek)
 - [Ixelles](https://www.macar.be/zones/ixelles)
@@ -39,6 +39,10 @@ Pages dédiées par commune bruxelloise :
 - [Auderghem](https://www.macar.be/zones/auderghem)
 - [Watermael-Boitsfort](https://www.macar.be/zones/watermael-boitsfort)
 - [Saint-Josse-ten-Noode](https://www.macar.be/zones/saint-josse-ten-noode)
+
+Page dédiée au quartier du siège, à Bruxelles-Ville :
+
+- [Laeken](https://www.macar.be/zones/laeken) : 1020, siège de Macar ; rénovation complète d'appartements, fuites de toiture, syndics et copropriétés
 
 ## Contact
 

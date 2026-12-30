@@ -39,6 +39,8 @@ test("areaServed : Belgique, Région bruxelloise et communes", async ({ page, co
   expect(areas).toContainEqual({ "@type": "AdministrativeArea", name: "Région de Bruxelles-Capitale" });
   expect(areas.filter((a) => a.name === "Bruxelles")).toEqual([]);
   expect(areas.filter((a) => a.name === "Bruxelles-Ville")).toHaveLength(1);
+  // Laeken is a district of Bruxelles-Ville, never declared as a city of its own.
+  expect(areas.filter((a) => a["@type"] === "City" && a.name === "Laeken")).toEqual([]);
 });
 
 // Audit 2026-11-23: 24 pages had no og:image (a page's openGraph replaced the layout's instead of
