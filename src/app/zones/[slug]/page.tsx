@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Screen from "@/app/_components/screen";
 import HeroWithPhoto from "@/app/_components/HeroWithPhoto";
 import { GoogleRating } from "@/app/_components/GoogleRating";
+import { LeakPageLink } from "@/app/_components/LeakPageLink";
 import { IconBadge } from "@/app/_components/IconBadge";
 import { MainHeading, SecondHeading } from "@/app/_components/textStyles";
 import { ButtonLink, TextLink } from "@/app/_components/links";
@@ -186,6 +187,9 @@ export default async function ZonePage({
                 />
               ))}
             </nav>
+            <p className="mt-6 text-sm text-muted">
+              <LeakPageLink />
+            </p>
           </div>
         </Screen>
 

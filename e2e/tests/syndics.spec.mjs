@@ -93,7 +93,8 @@ test("photos chargées, note Google", async ({ page }) => {
 for (const from of ["/", "/services", "/about", "/services/toiture", "/services/renovation", "/services/plomberie", "/services/electricite"]) {
   test(`${from} : lien vers la page des syndics`, async ({ page }) => {
     await open(page, from);
-    const link = page.locator(`main a[href="${PATH}"]`);
+    // Out of the FAQ of the home page, whose closed answers hide their own link.
+    const link = page.locator(`main a[href="${PATH}"]:not(#faq *)`);
     await expect(link).toHaveCount(1);
     await expect(link).toHaveAccessibleName(/syndics et (des )?copropriétés/);
     await link.scrollIntoViewIfNeeded();
