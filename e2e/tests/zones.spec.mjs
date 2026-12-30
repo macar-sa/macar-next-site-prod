@@ -162,9 +162,12 @@ test("/zones : Laeken à part des 19 communes", async ({ page }) => {
   const lists = page.locator("main section").nth(1);
   const headings = await lists.locator("h2").allInnerTexts();
   expect(headings).toEqual(["Communes de la Région de Bruxelles-Capitale", "Le quartier de notre siège, à Bruxelles-Ville"]);
-  const hrefs = await lists.locator('a[href^="/zones/"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-  expect(hrefs).toHaveLength(20);
-  expect(hrefs.at(-1)).toBe("/zones/laeken");
+  // The group of links right under each heading.
+  const under = (heading) =>
+    lists.getByRole("heading", { name: heading }).locator("xpath=following-sibling::div[1]")
+      .locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(await under(headings[0])).toEqual(SLUGS.map((slug) => `/zones/${slug}`));
+  expect(await under(headings[1])).toEqual(["/zones/laeken"]);
 });
 
 test("Bruxelles-Ville renvoie vers Laeken sans répéter son texte", async ({ page }) => {

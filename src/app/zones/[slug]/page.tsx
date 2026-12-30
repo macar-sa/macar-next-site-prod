@@ -15,6 +15,9 @@ import { intros } from "./intros";
 import { pageOpenGraph } from "@/lib/seo/openGraph";
 
 const baseUrl = "https://www.macar.be";
+// Headquarters block: address, hours and map link come from the business data.
+const { address, openingHoursSpecification, hasMap } = localBusinessJsonLd;
+const [weekdays] = openingHoursSpecification;
 
 export function generateStaticParams() {
   return zones.map((z) => ({ slug: z.slug }));
@@ -119,12 +122,12 @@ export default async function ZonePage({
                 <div>
                   <p className="font-medium">Adresse</p>
                   <p className="mt-2 text-muted">
-                    Avenue Prudent Bols, 43 <br />
-                    B-1020 Bruxelles/Brussel
+                    {address.streetAddress} <br />
+                    B-{address.postalCode} Bruxelles/Brussel
                   </p>
                   <p className="mt-2 text-sm">
                     <TextLink
-                      href={localBusinessJsonLd.hasMap}
+                      href={hasMap}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="gap-1"
@@ -137,7 +140,7 @@ export default async function ZonePage({
                 <div>
                   <p className="font-medium">Horaires</p>
                   <p className="mt-2 text-muted">
-                    Lun-Ven · 08:00-17:00 <br />
+                    Lun-Ven · {weekdays.opens}-{weekdays.closes} <br />
                     Sam-Dim · Fermé
                   </p>
                 </div>

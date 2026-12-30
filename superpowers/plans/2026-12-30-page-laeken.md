@@ -35,9 +35,9 @@
 
 **Interfaces, produit :** `type Zone = { slug; name; postal; partOf?: string; headquarters?: true }`, `communes: Zone[]` (19), `quartiers: Zone[]` (Laeken, `partOf: "bruxelles-ville"`), `zones: Zone[]`, `getZone(slug): Zone | undefined`, `pickZones(slugs): Zone[]` (remplacent `getCommune` et `pickCommunes`).
 
-- [ ] Tests : `/zones/laeken` répond 200 avec son H1, sa description (1020), son canonique et son fil d'Ariane ; elle parle de rénovation complète d'appartement et de fuite de toiture ; bloc « Notre siège à Laeken » avec adresse, horaires et lien Maps, absent de `/zones/ixelles` et `/zones/bruxelles-ville` ; `areaServed` est un `Place` contenu dans Bruxelles-Ville ; sitemap et `llms.txt` ont 19 communes et Laeken ; longueur, similarité et formulations interdites couvrent Laeken.
-- [ ] Les voir échouer.
-- [ ] Implémenter. Les paragraphes d'un texte sont séparés par une ligne vide. Texte :
+- [x] Tests : `/zones/laeken` répond 200 avec son H1, sa description (1020), son canonique et son fil d'Ariane ; elle parle de rénovation complète d'appartement et de fuite de toiture ; bloc « Notre siège à Laeken » avec adresse, horaires et lien Maps, absent de `/zones/ixelles` et `/zones/bruxelles-ville` ; `areaServed` est un `Place` contenu dans Bruxelles-Ville ; sitemap et `llms.txt` ont 19 communes et Laeken ; longueur, similarité et formulations interdites couvrent Laeken.
+- [x] Les voir échouer.
+- [x] Implémenter. Les paragraphes d'un texte sont séparés par une ligne vide. Texte :
 
 > Laeken (1020) a été une commune à part entière jusqu'en 1921, avant de rejoindre la Ville de Bruxelles. C'est ici que Macar a son siège. Entre l'église Notre-Dame, le domaine royal et le plateau du Heysel, on trouve des maisons mitoyennes de la fin du XIXe et du début du XXe siècle, des immeubles à appartements et de grands ensembles d'après-guerre comme la Cité Modèle.
 >
@@ -47,19 +47,19 @@
 >
 > En plomberie, nous posons des chaudières à condensation et remplaçons les vieilles canalisations en grès par du PVC. Les châssis en simple vitrage passent au PVC en double ou triple vitrage. Pour les syndics et les copropriétés, nous chiffrons aussi les parties communes : toit plat, corniches, descentes d'eau, canalisations. Visite et devis gratuits.
 
-- [ ] Les voir passer, puis commit `feat: add a Laeken page with the headquarters block`
+- [x] Les voir passer, puis commit `feat: add a Laeken page with the headquarters block`
 
 ### Task 2 : liens vers la page et fin du doublon
 
 **Files :** Modify `src/app/zones/page.tsx`, `src/app/zones/[slug]/page.tsx`, `src/app/zones/[slug]/intros.ts` (`bruxelles-ville`), `src/app/_components/ServiceDetailBody.tsx`, `src/app/services/toiture/page.tsx`, `CLAUDE.md` ; Test `e2e/tests/zones.spec.mjs`, `e2e/tests/service-pages.spec.mjs`
 
-- [ ] Tests : `/zones` liste 19 communes et, à part, Laeken ; Bruxelles-Ville renvoie vers Laeken et ne décrit plus son bâti ; chaque page de service lie Bruxelles-Ville puis Laeken.
-- [ ] Les voir échouer, implémenter, les voir passer.
-- [ ] Commit `feat: link the Laeken page from zones, Bruxelles-Ville and services`
+- [x] Tests : `/zones` liste 19 communes et, à part, Laeken ; Bruxelles-Ville renvoie vers Laeken et ne décrit plus son bâti ; chaque page de service lie Bruxelles-Ville puis Laeken.
+- [x] Les voir échouer, implémenter, les voir passer.
+- [x] Commit `feat: link the Laeken page from zones, Bruxelles-Ville and services`
 
 ### Task 3 : contrôles et PR
 
-- [ ] `npx tsc --noEmit`, `npm run lint`, `npm run build`, suite e2e complète.
-- [ ] Navigateur : `/zones/laeken`, `/zones`, `/zones/bruxelles-ville` à 375 et 1440 px, console sans erreur, clics.
-- [ ] Relecture indépendante de la branche, corrections.
+- [x] `npx tsc --noEmit`, `npm run lint`, `npm run build`, suite e2e complète.
+- [x] Navigateur : `/zones/laeken`, `/zones`, `/zones/bruxelles-ville` à 375 et 1440 px, console sans erreur, clics.
+- [x] Relecture indépendante de la branche, corrections.
 - [ ] PR vers `dev`, contrôles GitHub au vert.
