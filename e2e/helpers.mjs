@@ -16,10 +16,12 @@ export const PAGES = [
   { slug: "mentions-legales", path: "/mentions-legales" },
   { slug: "politique-confidentialite", path: "/politique-confidentialite" },
   { slug: "politique-cookies", path: "/politique-cookies" },
+  { slug: "syndics", path: "/syndics-et-coproprietes" },
   { slug: "zones", path: "/zones" },
   { slug: "zones-uccle", path: "/zones/uccle" },
   { slug: "zones-bruxelles-ville", path: "/zones/bruxelles-ville" },
   { slug: "zones-auderghem", path: "/zones/auderghem" },
+  { slug: "zones-laeken", path: "/zones/laeken" },
   { slug: "not-found", path: "/page-introuvable-harness" },
 ];
 

@@ -1,11 +1,16 @@
-export type Commune = {
+export type Zone = {
   slug: string;
   name: string;
   postal: string;
+  /** Slug of the commune this district belongs to. Not set on a commune. */
+  partOf?: string;
+  /** The zone of Macar's headquarters: its page shows the address block. */
+  headquarters?: true;
 };
 
-// Bruxelles-Ville first: Macar's headquarters is in Laeken (1020).
-export const communes: Commune[] = [
+// The 19 communes of the Brussels Region. Bruxelles-Ville first: Macar's headquarters is in
+// Laeken (1020), one of its districts.
+export const communes: Zone[] = [
   { slug: "bruxelles-ville", name: "Bruxelles-Ville", postal: "1000, 1020, 1120, 1130" },
   { slug: "uccle", name: "Uccle", postal: "1180" },
   { slug: "schaerbeek", name: "Schaerbeek", postal: "1030" },
@@ -27,16 +32,25 @@ export const communes: Commune[] = [
   { slug: "saint-josse-ten-noode", name: "Saint-Josse-ten-Noode", postal: "1210" },
 ];
 
-export function getCommune(slug: string): Commune | undefined {
-  return communes.find((c) => c.slug === slug);
+// Districts with a page of their own. Laeken stopped being a commune in 1921, so it stays out of
+// `communes` and of every "19 communes" list.
+export const quartiers: Zone[] = [
+  { slug: "laeken", name: "Laeken", postal: "1020", partOf: "bruxelles-ville", headquarters: true },
+];
+
+// Every zone with a page under /zones.
+export const zones: Zone[] = [...communes, ...quartiers];
+
+export function getZone(slug: string): Zone | undefined {
+  return zones.find((z) => z.slug === slug);
 }
 
-// The communes of the given slugs, in that order. An unknown slug fails the build instead of
+// The zones of the given slugs, in that order. An unknown slug fails the build instead of
 // silently dropping a link.
-export function pickCommunes(slugs: readonly string[]): Commune[] {
+export function pickZones(slugs: readonly string[]): Zone[] {
   return slugs.map((slug) => {
-    const commune = getCommune(slug);
-    if (!commune) throw new Error(`Commune inconnue : ${slug}`);
-    return commune;
+    const zone = getZone(slug);
+    if (!zone) throw new Error(`Zone inconnue : ${slug}`);
+    return zone;
   });
 }

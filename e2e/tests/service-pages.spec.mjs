@@ -64,10 +64,14 @@ test("toiture : Bruxelles-Ville en tête des communes liées", async ({ page, co
   await expect(page.locator("main")).toContainText("échafaudage chiffré dans le devis");
 });
 
-test("autres services : Bruxelles-Ville aussi en tête", async ({ page, context, baseURL }) => {
+test("pages de service : Bruxelles-Ville puis Laeken en tête des zones", async ({ page, context, baseURL }) => {
   await prepare(context, baseURL);
-  await open(page, "/services/plomberie");
-  await expect(page.locator('main a[href^="/zones/"]').first()).toHaveAttribute("href", "/zones/bruxelles-ville");
+  for (const path of SERVICE_PATHS) {
+    await open(page, path);
+    const zones = page.locator('main a[href^="/zones/"]');
+    await expect(zones.nth(0), path).toHaveAttribute("href", "/zones/bruxelles-ville");
+    await expect(zones.nth(1), path).toHaveAttribute("href", "/zones/laeken");
+  }
 });
 
 test("pages des nouvelles communes et sitemap", async ({ page, context, baseURL, request }) => {

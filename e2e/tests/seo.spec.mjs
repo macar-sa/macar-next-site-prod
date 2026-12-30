@@ -39,6 +39,8 @@ test("areaServed : Belgique, Région bruxelloise et communes", async ({ page, co
   expect(areas).toContainEqual({ "@type": "AdministrativeArea", name: "Région de Bruxelles-Capitale" });
   expect(areas.filter((a) => a.name === "Bruxelles")).toEqual([]);
   expect(areas.filter((a) => a.name === "Bruxelles-Ville")).toHaveLength(1);
+  // Laeken is a district of Bruxelles-Ville, never declared as a city of its own.
+  expect(areas.filter((a) => a["@type"] === "City" && a.name === "Laeken")).toEqual([]);
 });
 
 // Audit 2026-11-23: 24 pages had no og:image (a page's openGraph replaced the layout's instead of
@@ -144,13 +146,28 @@ test("article : l'auteur du JSON-LD est visible sur la page", async ({ page, con
   await expect(page.locator("main")).toContainText("Par Shkelzen Shalaj, gérant");
 });
 
+// Owner decision (2026-12-30): payment terms and contract clauses belong in the quote, not on the site.
+test("aucune modalité de paiement ni clause de contrat sur le site", async ({ page, context, baseURL }) => {
+  await prepare(context, baseURL);
+  const clauses = /à la signature|acompte|valable\s+30\s+jours|geste commercial|en régie|tarif horaire|à la charge d|(non|pas) comprise?s?\b|comprises? dans le prix|couvertes par une garantie|mention possible/i;
+  const paths = [
+    "/", "/about", "/services", "/services/renovation", "/services/plomberie", "/services/electricite", "/services/toiture",
+    "/syndics-et-coproprietes", "/blog/degats-eaux-toiture-sinistre-assurance", "/blog/prix-renovation-toiture", "/blog/isolation-facade",
+    "/zones/laeken", "/zones/bruxelles-ville", "/zones/uccle",
+  ];
+  for (const path of paths) {
+    expect((await page.goto(path)).status(), path).toBe(200);
+    expect(await page.locator("main").textContent(), path).not.toMatch(clauses);
+  }
+});
+
 // Task 12: the about page says who runs Macar and how it works, with facts Macar confirmed
 // (23/11/2026): business liability insurance, no decennial guarantee, no "on time" promise.
 test("À propos : gérant, assurance et page reliée à l'entreprise", async ({ page, context, baseURL }) => {
   await prepare(context, baseURL);
   await open(page, "/about");
   const main = page.locator("main");
-  for (const text of ["Shkelzen Shalaj", "responsabilité civile", "2002", "2010", "valable 30 jours", "5 %", "40 %", "45 %", "10 %"]) {
+  for (const text of ["Shkelzen Shalaj", "responsabilité civile", "2002", "2010", "détaillé poste par poste"]) {
     await expect(main).toContainText(text);
   }
   await expect(main).not.toContainText("décennale");

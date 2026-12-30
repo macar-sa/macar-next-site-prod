@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { communes } from "@/lib/seo/communes";
+import { zones } from "@/lib/seo/communes";
 import { getAllPosts } from "@/lib/blog";
 
 const baseUrl = "https://www.macar.be";
@@ -18,9 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/services/plomberie"),
     page("/services/electricite"),
     page("/services/toiture"),
+    page("/syndics-et-coproprietes"),
     page("/job"),
     page("/zones"),
-    ...communes.map((c) => page(`/zones/${c.slug}`)),
+    ...zones.map((z) => page(`/zones/${z.slug}`)),
     page("/blog"),
     ...posts.map((p) => ({ url: `${baseUrl}/blog/${p.slug}`, lastModified: new Date(p.dateModified) })),
     page("/mentions-legales"),

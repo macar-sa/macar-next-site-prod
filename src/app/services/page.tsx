@@ -2,7 +2,7 @@ import { Separator } from "@heroui/react/separator";
 import { pageOpenGraph } from "@/lib/seo/openGraph";
 import Screen from "../_components/screen";
 import { MainHeading } from "../_components/textStyles";
-import { ButtonLink } from "../_components/links";
+import { ButtonLink, TextLink } from "../_components/links";
 import { ServiceCard } from "../_components/ServiceCard";
 import { Breadcrumbs } from "../_components/jsonld";
 import { services } from "@/lib/services";
@@ -111,6 +111,10 @@ export default function ServicesIndexPage() {
             <p className="mt-6 text-sm text-muted">
               Les prestations listées sur chaque page sont non exhaustives ;
               chaque projet fait l&apos;objet d&apos;un devis sur mesure.
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              Vous gérez un immeuble ? Voir nos{" "}
+              <TextLink underline href="/syndics-et-coproprietes">travaux pour syndics et copropriétés</TextLink>.
             </p>
           </div>
         </Screen>

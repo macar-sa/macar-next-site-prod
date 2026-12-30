@@ -3,7 +3,7 @@ import Screen from "@/app/_components/screen";
 import { MainHeading } from "@/app/_components/textStyles";
 import { ButtonLink } from "@/app/_components/links";
 import { Breadcrumbs } from "@/app/_components/jsonld";
-import { communes } from "@/lib/seo/communes";
+import { communes, quartiers } from "@/lib/seo/communes";
 import { pageOpenGraph } from "@/lib/seo/openGraph";
 
 const baseUrl = "https://www.macar.be";
@@ -47,6 +47,14 @@ export default function ZonesPage() {
               {communes.map((c) => (
                 <ButtonLink key={c.slug} href={`/zones/${c.slug}`} variant="tertiary" size="sm">
                   {c.name}
+                </ButtonLink>
+              ))}
+            </div>
+            <h2 className="mt-8 mb-4 text-sm font-medium text-muted">Le quartier de notre siège, à Bruxelles-Ville</h2>
+            <div className="flex flex-wrap gap-2">
+              {quartiers.map((q) => (
+                <ButtonLink key={q.slug} href={`/zones/${q.slug}`} variant="tertiary" size="sm">
+                  {q.name}
                 </ButtonLink>
               ))}
             </div>
