@@ -26,7 +26,9 @@ Travaux vérifiés le 30/12/2026 dans les devis Dolibarr de copropriétés, au s
 
 Absents des devis facturés à des copropriétés, donc **pas annoncés** : peinture de cage d'escalier, éclairage et électricité des communs, chaufferie collective.
 
-Conditions du devis : celles de la page À propos (30 jours, 5 / 40 / 45 / 10 %, échafaudage à part, responsabilité civile entreprise) et de `services.ts` (démarches de voirie à la charge du client). Les options dans un même devis ont été vues dans plusieurs devis de copropriétés.
+Section devis : visite et devis gratuits, détail poste par poste, options (vues dans plusieurs devis de copropriétés), responsabilité civile entreprise (page À propos). **Pas de modalités de paiement, de durée de validité ni de clause du contrat** : elles restent dans le devis (décision d'Ardonis, 30/12/2026).
+
+Présentation, après la relecture d'Ardonis (« pas super jolies ») : photo en haut de page, note Google, icônes, étapes numérotées. Même mise en page pour les pages de zones. Les photos sont celles des articles du blog ; leur texte alternatif ne les présente pas comme des chantiers Macar.
 
 ## Étapes
 

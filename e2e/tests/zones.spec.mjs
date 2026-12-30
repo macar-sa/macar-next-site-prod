@@ -10,7 +10,7 @@ const SLUGS = [
 ];
 // Laeken has its own page but is a district of Bruxelles-Ville, not a 20th commune.
 const ALL_SLUGS = [...SLUGS, "laeken"];
-const introText = async (page) => (await page.locator("main section").first().locator("p").allInnerTexts()).join(" ");
+const introText = async (page) => (await page.locator("main [data-zone-text]").allInnerTexts()).join("\n");
 
 test.beforeEach(async ({ context, baseURL }) => prepare(context, baseURL));
 
@@ -109,6 +109,23 @@ test("textes des communes : ni affirmation non vérifiée ni effet légal prése
   }
 });
 
+// Owner decision (2026-12-30): what Macar does for the client, no local history, sights or figures
+// about the commune. Short text next to the photo, the rest below it.
+test("textes des communes : ce que Macar fait, sans histoire ni monuments", async ({ page }) => {
+  test.setTimeout(120_000);
+  const tourism = /siècle|église|collégiale|basilique|abbaye|château|prieuré|musée|\bparcs?\b|étangs?|domaine|campus|Art (nouveau|déco)|peuplée|étendue|surnommée|années 19|forêt|plus (petite|grande|dense|verte)s? (commune|de la Région)|\((10|11|12)\d\d\)/i;
+  for (const slug of ALL_SLUGS) {
+    await page.goto(`/zones/${slug}`);
+    const paragraphs = await page.locator("main [data-zone-text]").allInnerTexts();
+    expect(paragraphs.length, slug).toBe(4);
+    expect(paragraphs[0], slug).toMatch(/Macar/);
+    expect(paragraphs[0], slug).toMatch(/gratuit/);
+    expect(words(paragraphs[0]).length, slug).toBeLessThanOrEqual(45);
+    expect(paragraphs.join(" "), slug).not.toMatch(tourism);
+    expect(paragraphs.join(" "), slug).not.toMatch(/[—–]/);
+  }
+});
+
 // Laeken (plan 2026-12-30-page-laeken): the district of the headquarters.
 test("Laeken : titre, description, canonique et fil d'Ariane", async ({ page }) => {
   const response = await page.goto("/zones/laeken");
@@ -127,6 +144,7 @@ test("Laeken : rénovation d'appartement, fuite de toiture et urgences en journ�
   expect(text).toMatch(/fuite de toiture/i);
   expect(text).toMatch(/en journée, du lundi au vendredi/i);
   expect(text).toMatch(/syndics et les copropriétés/i);
+  expect(text).toMatch(/^Macar est installée à Laeken\./);
   expect(text).not.toMatch(/[—–]/);
 });
 
@@ -168,6 +186,15 @@ test("/zones : Laeken à part des 19 communes", async ({ page }) => {
       .locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
   expect(await under(headings[0])).toEqual(SLUGS.map((slug) => `/zones/${slug}`));
   expect(await under(headings[1])).toEqual(["/zones/laeken"]);
+});
+
+test("photo et note Google en haut d'une page de commune", async ({ page }) => {
+  await open(page, "/zones/uccle");
+  const hero = page.locator("main section").first();
+  await expect(hero.getByRole("link", { name: "Note 5,0 sur 5, 20 avis Google" })).toBeVisible();
+  const photo = hero.locator("img");
+  await expect(photo).toHaveAttribute("alt", /.{20,}/);
+  await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test("Bruxelles-Ville renvoie vers Laeken sans répéter son texte", async ({ page }) => {

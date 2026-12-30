@@ -9,8 +9,8 @@ import { ContactForm } from "@/components/contact_form";
 import { LogoCarousel } from "./logocarousel";
 import Statistics from "@/components/Statistics";
 import GoogleReviews from "@/components/GoogleReviews";
-import { Check, Star, ExternalLink } from "lucide-react";
-import { RATING } from "@/lib/seo/localBusiness";
+import { Check, ExternalLink } from "lucide-react";
+import { GoogleRating } from "./GoogleRating";
 import { Accordion, Chip } from "@heroui/react";
 import { onFaqTriggerKeyDown } from "./faqKeyboard";
 
@@ -63,22 +63,7 @@ export default function HomeView({ faq }: { faq: FaqItem[] }) {
               <ButtonLink href="/#contact" variant="tertiary">Demander un devis gratuit</ButtonLink>
             </div>
             <p className="mt-4 text-sm">
-              <TextLink
-                href="/#reviews"
-                className="gap-2"
-                aria-label={`Note ${RATING.value.replace(".", ",")} sur 5, ${RATING.count} avis Google`}
-              >
-                <span className="flex items-center gap-0.5" aria-hidden>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-3.5 h-3.5 fill-amber-400 text-amber-400"
-                    />
-                  ))}
-                </span>
-                <span>{RATING.value.replace(".", ",")}</span>
-                <span>· {RATING.count} avis Google</span>
-              </TextLink>
+              <GoogleRating />
             </p>
             <div className="mt-4">
               <Raptor>

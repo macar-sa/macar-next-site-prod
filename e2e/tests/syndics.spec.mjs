@@ -40,15 +40,16 @@ test("travaux : ceux déjà faits pour des copropriétés, et rien d'autre", asy
   await expect(works).not.toContainText(/électri|éclairage|chauff|ascenseur|communs|peinture (de|des) (la )?cages? d'escalier/i);
 });
 
-test("conditions du devis : faits Macar, sans prix, délai de chantier ni règle de majorité", async ({ page }) => {
+// Owner decision (2026-12-30): payment terms and contract clauses belong in the quote, not on the site.
+test("devis : ce que reçoit le syndic, sans modalités de paiement ni clause du contrat", async ({ page }) => {
   await open(page, PATH);
+  const quote = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Un devis à présenter en assemblée générale" }) });
+  await expect(quote.getByRole("heading", { level: 3 })).toHaveText([
+    "Visite et devis gratuits", "Détaillé poste par poste", "Avec des options", "Entreprise assurée",
+  ]);
   const text = await page.locator("main").innerText();
-  // No extension of the quote is promised.
-  await expect(page.getByText("Le devis est gratuit et valable 30 jours.", { exact: true })).toBeVisible();
-  expect(text).toMatch(/5 % à la signature, 40 % au début des travaux, 45 % en cours de chantier et 10 % à la fin/);
-  expect(text).toMatch(/échafaudage est toujours chiffré à part/);
   expect(text).toMatch(/en journée, du lundi au vendredi/);
-  expect(text).toMatch(/à la charge de la copropriété/);
+  expect(text).not.toMatch(/%|paiement|signature|acompte|30 jours|à la charge/i);
   expect(text).not.toMatch(/€|euros?\b|décennale|majorité|semaines?|[—–]/i);
 });
 
@@ -75,6 +76,18 @@ test("formulaire : la page des syndics est jointe à l'envoi", async ({ page, co
   expect(bodies).toHaveLength(1);
   expect(bodies[0].page).toBe(PATH);
   expect(await events(page)).toEqual([["generate_lead", { lead_source: "formulaire_contact" }]]);
+});
+
+test("photos chargées, note Google", async ({ page }) => {
+  await open(page, PATH);
+  const photos = page.locator("main img");
+  await expect(photos).toHaveCount(2);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveAttribute("alt", /.{20,}/);
+    await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator("main").getByRole("link", { name: "Note 5,0 sur 5, 20 avis Google" })).toBeVisible();
 });
 
 for (const from of ["/", "/services", "/about", "/services/toiture", "/services/renovation", "/services/plomberie", "/services/electricite"]) {

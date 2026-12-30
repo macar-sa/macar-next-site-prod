@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Card } from "@heroui/react/card";
-import { Separator } from "@heroui/react/separator";
+import {
+  BrickWall, CalendarCheck, CloudRain, DoorOpen, Droplets, Fence, Flame, Layers, ListChecks, PaintRoller, ShieldCheck, Split,
+} from "lucide-react";
 import Screen from "@/app/_components/screen";
+import HeroWithPhoto from "@/app/_components/HeroWithPhoto";
+import { GoogleRating } from "@/app/_components/GoogleRating";
+import { IconBadge } from "@/app/_components/IconBadge";
 import { MainHeading, SecondHeading } from "@/app/_components/textStyles";
 import { ButtonLink, TextLink } from "@/app/_components/links";
 import { CallButton } from "@/app/_components/CallButton";
@@ -28,46 +34,89 @@ export const metadata: Metadata = {
 // src/lib/services.ts for the techniques. Do not add work here without the same check.
 const works = [
   {
+    icon: Layers,
     title: "Toit plat",
     text: "Étanchéité refaite en Derbigum ou en EPDM, isolation, relevés, avaloirs et coupoles.",
   },
   {
+    icon: CloudRain,
     title: "Corniches et descentes d'eau",
     text: "Chéneaux et solins en zinc, boiseries de corniche, avaloirs, descentes d'eau pluviale.",
   },
   {
+    icon: Flame,
     title: "Cheminées",
     text: "Joints refaits, cimentage, solins et étanchéité autour de la cheminée.",
   },
   {
+    icon: BrickWall,
     title: "Façade",
     text: "Joints de briques refaits, cimentage, peinture, isolation sous crépi.",
   },
   {
+    icon: Fence,
     title: "Balcons et terrasses",
     text: "Armatures traitées contre la rouille, ciment réparé, étanchéité, carrelage, peinture des dessous et des balustrades.",
   },
   {
+    icon: Droplets,
     title: "Canalisations",
     text: "Décharges remplacées sur plusieurs étages, tuyaux en grès remplacés par du PVC, chambres de visite créées ou refaites.",
   },
   {
+    icon: DoorOpen,
     title: "Hall et cage d'escalier",
     text: "Carrelage du hall, remplacement de vitres dans la cage d'escalier.",
   },
   {
+    icon: PaintRoller,
     title: "Appartements après une fuite",
     text: "Plafonds, enduisage, peinture, carrelage et parquet remis en état.",
   },
 ];
 
+// What a manager gets. Payment terms and contract clauses stay in the quote (owner decision).
 const quoteFacts = [
-  "Chaque poste est détaillé, et l'échafaudage est toujours chiffré à part.",
-  "Quand deux solutions sont possibles, nous pouvons les chiffrer en options dans le même devis.",
-  "Le devis est gratuit et valable 30 jours.",
-  "Le paiement est réparti sur le chantier : 5 % à la signature, 40 % au début des travaux, 45 % en cours de chantier et 10 % à la fin.",
-  "Les démarches auprès de la commune et de la police (stationnement, échafaudage sur le trottoir) restent à la charge de la copropriété.",
-  "Nous sommes couverts par une assurance responsabilité civile entreprise, pendant le chantier et après la livraison.",
+  {
+    icon: CalendarCheck,
+    title: "Visite et devis gratuits",
+    text: "Nous venons voir l'immeuble avant de chiffrer.",
+  },
+  {
+    icon: ListChecks,
+    title: "Détaillé poste par poste",
+    text: "Chaque travail a sa ligne : les copropriétaires voient ce qui est prévu.",
+  },
+  {
+    icon: Split,
+    title: "Avec des options",
+    text: "Quand deux solutions sont possibles, nous pouvons chiffrer les deux dans le même devis.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Entreprise assurée",
+    text: "Une assurance responsabilité civile entreprise nous couvre pendant le chantier et après la livraison.",
+  },
+];
+
+const reportSteps = [
+  {
+    title: "Envoyez-nous le rapport",
+    text: (
+      <>
+        Par email à <TextLink underline href="mailto:info@macar.be">info@macar.be</TextLink>, qu&apos;il vienne d&apos;un
+        expert ou d&apos;une société de détection de fuites.
+      </>
+    ),
+  },
+  {
+    title: "Nous venons sur place",
+    text: "Nous vérifions chaque poste du rapport, puis nous faisons un devis ligne par ligne, aligné sur ce rapport.",
+  },
+  {
+    title: "Nous faisons les travaux",
+    text: "Nous réparons la cause de la fuite et nous remettons en état les appartements touchés.",
+  },
 ];
 
 const serviceJsonLd = {
@@ -97,31 +146,35 @@ export default function SyndicsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
       <main className="flex min-h-screen flex-col">
-        <Screen name="syndics-hero" customClassesInner="text-left" animate={false}>
-          <div className="lg:mt-16 max-w-3xl xl:max-w-4xl">
-            <MainHeading>
-              <h1 className="leading-tight">{H1}</h1>
-            </MainHeading>
-            <p className="mt-4 text-base lg:text-lg text-muted">
-              Un toit plat qui fuit, une corniche abîmée, une décharge à remplacer sur plusieurs étages : nous
-              travaillons pour des syndics et des copropriétés, avant tout à Bruxelles. Visite et devis gratuits.
-              Pour une urgence, nous intervenons en journée, du lundi au vendredi.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <CallButton />
-              <ButtonLink href="#contact" variant="tertiary">Demander un devis gratuit</ButtonLink>
-            </div>
+        <HeroWithPhoto
+          name="syndics-hero"
+          photo={{ src: "/blog/isolation-cover.jpg", alt: "Ouvrier sur un échafaudage, devant la façade d'un immeuble en briques" }}
+        >
+          <MainHeading>
+            <h1 className="leading-tight">{H1}</h1>
+          </MainHeading>
+          <p className="mt-4 text-base lg:text-lg text-muted">
+            Un toit plat qui fuit, une corniche abîmée, une décharge à remplacer sur plusieurs étages : nous
+            travaillons pour des syndics et des copropriétés, avant tout à Bruxelles. Visite et devis gratuits.
+            Pour une urgence, nous intervenons en journée, du lundi au vendredi.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <CallButton />
+            <ButtonLink href="#contact" variant="tertiary">Demander un devis gratuit</ButtonLink>
           </div>
-        </Screen>
+          <p className="mt-4 text-sm">
+            <GoogleRating />
+          </p>
+        </HeroWithPhoto>
 
         <Screen name="syndics-works" customClassesInner="text-left">
-          <Separator className="mb-8" />
           <SecondHeading>
             <h2>Ce que nous faisons dans un immeuble</h2>
           </SecondHeading>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {works.map((work) => (
               <Card key={work.title}>
+                <IconBadge icon={work.icon} />
                 <Card.Header>
                   <Card.Title>{work.title}</Card.Title>
                   <Card.Description>{work.text}</Card.Description>
@@ -137,46 +190,67 @@ export default function SyndicsPage() {
           </p>
         </Screen>
 
-        <Screen name="syndics-quote" customClassesInner="text-left">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-            <div>
-              <SecondHeading>
-                <h2>Un devis à présenter en assemblée générale</h2>
-              </SecondHeading>
-              <ul className="mt-6 text-base text-muted leading-relaxed space-y-2 list-disc list-outside pl-5 max-w-prose">
-                {quoteFacts.map((fact) => (
-                  <li key={fact}>{fact}</li>
-                ))}
-              </ul>
+        <Screen name="syndics-report" customClassesInner="text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            <div className="relative aspect-video lg:aspect-auto lg:min-h-96 overflow-hidden rounded-3xl">
+              <Image
+                src="/blog/sinistre-cover.jpg"
+                alt="Plafond d'appartement taché par une infiltration, un seau posé en dessous"
+                fill
+                sizes="(max-width: 1024px) 100vw, 80vw"
+                className="object-cover"
+              />
             </div>
-            <div>
+            <div className="lg:py-4">
               <SecondHeading>
                 <h2>Après un rapport d&apos;expert ou de détection de fuite</h2>
               </SecondHeading>
-              <div className="mt-6 flex flex-col gap-4 text-base text-muted leading-relaxed max-w-prose">
-                <p>
-                  Une société de détection de fuites ou un expert a rendu son rapport ? Envoyez-le-nous à{" "}
-                  <TextLink underline href="mailto:info@macar.be">info@macar.be</TextLink>. Nous venons vérifier les
-                  postes sur place, puis nous faisons un devis ligne par ligne, aligné sur ce rapport.
-                </p>
-                <p>
-                  Nous réparons la cause de la fuite et nous remettons en état les appartements touchés.
-                </p>
-                <p>
-                  À lire :{" "}
-                  <TextLink underline href="/blog/degats-eaux-toiture-sinistre-assurance">
-                    Dégâts des eaux et sinistre toiture : que faire et comment gérer son dossier d&apos;assurance
-                  </TextLink>
-                </p>
-              </div>
+              <ol className="mt-8 flex flex-col gap-6">
+                {reportSteps.map((step, i) => (
+                  <li key={step.title} className="flex gap-4">
+                    <span
+                      aria-hidden
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-medium text-accent-foreground"
+                    >
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-medium text-foreground">{step.title}</h3>
+                      <p className="mt-1 text-muted">{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 text-muted">
+                À lire :{" "}
+                <TextLink underline href="/blog/degats-eaux-toiture-sinistre-assurance">
+                  Dégâts des eaux et sinistre toiture : que faire et comment gérer son dossier d&apos;assurance
+                </TextLink>
+              </p>
             </div>
+          </div>
+        </Screen>
+
+        <Screen name="syndics-quote" customClassesInner="text-left">
+          <SecondHeading>
+            <h2>Un devis à présenter en assemblée générale</h2>
+          </SecondHeading>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {quoteFacts.map((fact) => (
+              <Card key={fact.title}>
+                <IconBadge icon={fact.icon} />
+                <Card.Header>
+                  <Card.Title>{fact.title}</Card.Title>
+                  <Card.Description>{fact.text}</Card.Description>
+                </Card.Header>
+              </Card>
+            ))}
           </div>
         </Screen>
 
         <QuoteSection intro="Décrivez l'immeuble et les travaux dans le formulaire, nous revenons vers vous pour en parler." />
 
         <Screen name="syndics-zones" customClassesInner="text-left">
-          <Separator className="mb-8" />
           <p className="pb-8 text-sm text-muted">
             Dans quelle commune se trouve votre immeuble ? Voir nos{" "}
             <TextLink underline href="/zones">zones desservies</TextLink>.
