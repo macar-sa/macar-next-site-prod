@@ -152,7 +152,7 @@ test("aucune modalité de paiement ni clause de contrat sur le site", async ({ p
   const clauses = /à la signature|acompte|valable\s+30\s+jours|geste commercial|en régie|tarif horaire|à la charge d|(non|pas) comprise?s?\b|comprises? dans le prix|couvertes par une garantie|mention possible/i;
   const paths = [
     "/", "/about", "/services", "/services/renovation", "/services/plomberie", "/services/electricite", "/services/toiture",
-    "/syndics-et-coproprietes", "/blog/degats-eaux-toiture-sinistre-assurance", "/blog/prix-renovation-toiture", "/blog/isolation-facade",
+    "/syndics-et-coproprietes", "/fuites-et-degats-des-eaux", "/blog/degats-eaux-toiture-sinistre-assurance", "/blog/prix-renovation-toiture", "/blog/isolation-facade",
     "/zones/laeken", "/zones/bruxelles-ville", "/zones/uccle",
   ];
   for (const path of paths) {

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Card } from "@heroui/react/card";
 import {
   BrickWall, CalendarCheck, CloudRain, DoorOpen, Droplets, Fence, Flame, Layers, ListChecks, PaintRoller, ShieldCheck, Split,
 } from "lucide-react";
 import Screen from "@/app/_components/screen";
 import HeroWithPhoto from "@/app/_components/HeroWithPhoto";
 import { GoogleRating } from "@/app/_components/GoogleRating";
-import { IconBadge } from "@/app/_components/IconBadge";
+import { IconCards, type IconCard } from "@/app/_components/IconCards";
+import StepsWithPhoto, { type Step } from "@/app/_components/StepsWithPhoto";
 import { MainHeading, SecondHeading } from "@/app/_components/textStyles";
 import { ButtonLink, TextLink } from "@/app/_components/links";
 import { CallButton } from "@/app/_components/CallButton";
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
 
 // Work already invoiced to co-ownerships (checked in Macar's quotes on 2026-12-30), completed by
 // src/lib/services.ts for the techniques. Do not add work here without the same check.
-const works = [
+const works: IconCard[] = [
   {
     icon: Layers,
     title: "Toit plat",
@@ -76,7 +75,7 @@ const works = [
 ];
 
 // What a manager gets. Payment terms and contract clauses stay in the quote (owner decision).
-const quoteFacts = [
+const quoteFacts: IconCard[] = [
   {
     icon: CalendarCheck,
     title: "Visite et devis gratuits",
@@ -99,7 +98,7 @@ const quoteFacts = [
   },
 ];
 
-const reportSteps = [
+const reportSteps: Step[] = [
   {
     title: "Envoyez-nous le rapport",
     text: (
@@ -171,81 +170,35 @@ export default function SyndicsPage() {
           <SecondHeading>
             <h2>Ce que nous faisons dans un immeuble</h2>
           </SecondHeading>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            {works.map((work) => (
-              <Card key={work.title}>
-                <IconBadge icon={work.icon} />
-                <Card.Header>
-                  <Card.Title>{work.title}</Card.Title>
-                  <Card.Description>{work.text}</Card.Description>
-                </Card.Header>
-              </Card>
-            ))}
-          </div>
+          <IconCards items={works} />
           <p className="mt-6 text-sm text-muted">
             Le détail des techniques est sur les pages{" "}
             <TextLink underline href="/services/toiture">Toiture</TextLink>,{" "}
-            <TextLink underline href="/services/renovation">Rénovation</TextLink> et{" "}
-            <TextLink underline href="/services/plomberie">Plomberie</TextLink>.
+            <TextLink underline href="/services/renovation">Rénovation</TextLink>,{" "}
+            <TextLink underline href="/services/plomberie">Plomberie</TextLink> et{" "}
+            <TextLink underline href="/fuites-et-degats-des-eaux">Fuites et dégâts des eaux</TextLink>.
           </p>
         </Screen>
 
-        <Screen name="syndics-report" customClassesInner="text-left">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            <div className="relative aspect-video lg:aspect-auto lg:min-h-96 overflow-hidden rounded-3xl">
-              <Image
-                src="/blog/sinistre-cover.jpg"
-                alt="Plafond d'appartement taché par une infiltration, un seau posé en dessous"
-                fill
-                sizes="(max-width: 1024px) 100vw, 80vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="lg:py-4">
-              <SecondHeading>
-                <h2>Après un rapport d&apos;expert ou de détection de fuite</h2>
-              </SecondHeading>
-              <ol className="mt-8 flex flex-col gap-6">
-                {reportSteps.map((step, i) => (
-                  <li key={step.title} className="flex gap-4">
-                    <span
-                      aria-hidden
-                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-medium text-accent-foreground"
-                    >
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h3 className="font-medium text-foreground">{step.title}</h3>
-                      <p className="mt-1 text-muted">{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-6 text-muted">
-                À lire :{" "}
-                <TextLink underline href="/blog/degats-eaux-toiture-sinistre-assurance">
-                  Dégâts des eaux et sinistre toiture : que faire et comment gérer son dossier d&apos;assurance
-                </TextLink>
-              </p>
-            </div>
-          </div>
-        </Screen>
+        <StepsWithPhoto
+          name="syndics-report"
+          title="Après un rapport d'expert ou de détection de fuite"
+          photo={{ src: "/blog/sinistre-cover.jpg", alt: "Plafond d'appartement taché par une infiltration, un seau posé en dessous" }}
+          steps={reportSteps}
+        >
+          <p className="mt-6 text-muted">
+            À lire :{" "}
+            <TextLink underline href="/blog/degats-eaux-toiture-sinistre-assurance">
+              Dégâts des eaux et sinistre toiture : que faire et comment gérer son dossier d&apos;assurance
+            </TextLink>
+          </p>
+        </StepsWithPhoto>
 
         <Screen name="syndics-quote" customClassesInner="text-left">
           <SecondHeading>
             <h2>Un devis à présenter en assemblée générale</h2>
           </SecondHeading>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            {quoteFacts.map((fact) => (
-              <Card key={fact.title}>
-                <IconBadge icon={fact.icon} />
-                <Card.Header>
-                  <Card.Title>{fact.title}</Card.Title>
-                  <Card.Description>{fact.text}</Card.Description>
-                </Card.Header>
-              </Card>
-            ))}
-          </div>
+          <IconCards items={quoteFacts} />
         </Screen>
 
         <QuoteSection intro="Décrivez l'immeuble et les travaux dans le formulaire, nous revenons vers vous pour en parler." />

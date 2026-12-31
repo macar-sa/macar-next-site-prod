@@ -11,10 +11,11 @@ import Statistics from "@/components/Statistics";
 import GoogleReviews from "@/components/GoogleReviews";
 import { Check, ExternalLink } from "lucide-react";
 import { GoogleRating } from "./GoogleRating";
+import { LeakPageLink } from "./LeakPageLink";
 import { Accordion, Chip } from "@heroui/react";
 import { onFaqTriggerKeyDown } from "./faqKeyboard";
 
-export type FaqItem = { question: string; answer: string };
+export type FaqItem = { question: string; answer: string; link?: { href: string; label: string } };
 
 // Strengths listed next to the contact form, each one a HeroUI v3 Chip with a check icon.
 const STRENGTHS = ["Réponse rapide", "Devis personnalisé et gratuit", "Experts Engagés", "Transparence", "Qualité"];
@@ -33,7 +34,14 @@ function FaqAccordion({ items }: { items: FaqItem[] }) {
             </Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body>{item.answer}</Accordion.Body>
+            <Accordion.Body>
+              {item.answer}
+              {item.link && (
+                <p className="mt-2">
+                  <TextLink underline href={item.link.href}>{item.link.label}</TextLink>
+                </p>
+              )}
+            </Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
       ))}
@@ -128,6 +136,9 @@ export default function HomeView({ faq }: { faq: FaqItem[] }) {
             <p className="mt-2 text-sm text-muted">
               Vous gérez un immeuble ? Voir nos{" "}
               <TextLink underline href="/syndics-et-coproprietes">travaux pour syndics et copropriétés</TextLink>.
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              <LeakPageLink />
             </p>
             <div className="mt-10 flex flex-col gap-3 w-fit">
               <ButtonLink href="/#contact" fullWidth>
