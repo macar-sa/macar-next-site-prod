@@ -8,7 +8,9 @@ import { Breadcrumbs } from "./jsonld";
 import { services, type ServiceItem } from "@/lib/services";
 import { pickZones } from "@/lib/seo/communes";
 import { LOCAL_BUSINESS_ID, serviceId } from "@/lib/seo/localBusiness";
+import ClientQuotes from "./ClientQuotes";
 import QuoteSection from "./QuoteSection";
+import { serviceQuotes } from "@/data/reviewQuotes";
 import { LeakPageLink } from "./LeakPageLink";
 import { CallButton } from "./CallButton";
 
@@ -86,6 +88,8 @@ export default function ServiceDetailBody({
             <ServiceSection {...service} />
           </div>
         </Screen>
+
+        <ClientQuotes quotes={serviceQuotes[service.id]} />
 
         <QuoteSection intro="Décrivez votre projet dans le formulaire, nous revenons vers vous pour en parler." />
 

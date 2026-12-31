@@ -10,8 +10,10 @@ import { IconCards, type IconCard } from "@/app/_components/IconCards";
 import { MainHeading, SecondHeading } from "@/app/_components/textStyles";
 import { ButtonLink, TextLink } from "@/app/_components/links";
 import { CallButton, PHONE_HREF, PHONE_LABEL } from "@/app/_components/CallButton";
+import ClientQuotes from "@/app/_components/ClientQuotes";
 import QuoteSection from "@/app/_components/QuoteSection";
 import { Breadcrumbs } from "@/app/_components/jsonld";
+import { leakQuotes } from "@/data/reviewQuotes";
 import { LOCAL_BUSINESS_ID } from "@/lib/seo/localBusiness";
 import { pageOpenGraph } from "@/lib/seo/openGraph";
 
@@ -254,6 +256,8 @@ export default function LeaksPage() {
             ))}
           </div>
         </Screen>
+
+        <ClientQuotes quotes={leakQuotes} />
 
         <QuoteSection intro="Dites-nous où l'eau apparaît, depuis quand, et ce qu'elle a abîmé. Si vous avez un rapport, signalez-le dans votre message." />
 
