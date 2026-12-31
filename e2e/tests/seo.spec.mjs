@@ -90,11 +90,11 @@ test("icônes du manifeste", async ({ request }) => {
   for (const icon of manifest.icons) expect((await request.get(icon.src)).status(), icon.src).toBe(200);
 });
 
-test("avis : 20 dans le JSON-LD", async ({ page, context, baseURL }) => {
+test("avis : 21 dans le JSON-LD", async ({ page, context, baseURL }) => {
   await prepare(context, baseURL);
   await open(page, "/");
   const business = (await jsonLd(page)).find((n) => n["@id"] === BUSINESS_ID);
-  expect(business.aggregateRating.reviewCount).toBe("20");
+  expect(business.aggregateRating.reviewCount).toBe("21");
 });
 
 test("WebSite relié à l'entreprise", async ({ page, context, baseURL }) => {

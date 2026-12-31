@@ -8,7 +8,13 @@ export type GoogleReview = {
   ownerResponse?: string;
 };
 
-// Newest first. Latest three read on Google Maps on 2026-11-23.
+// Google listing on its reviews tab, and Google's own form to leave a review.
+export const GOOGLE_REVIEWS_URL =
+  "https://www.google.com/maps/place/Macar/@50.877796,4.3408706,17z/data=!4m8!3m7!1s0x47c3c3b79029f705:0xf83dc2c32ee6c273!8m2!3d50.877796!4d4.3408706!9m1!1b1!16s%2Fg%2F11lcp66xw1";
+export const GOOGLE_WRITE_REVIEW_URL =
+  "https://search.google.com/local/writereview?placeid=ChIJBfcpkLfDw0cRc8LmLsPCPfg";
+
+// Newest first. Latest ones read on Google Maps on 2026-12-31.
 export const reviews: GoogleReview[] = [
   {
     authorName: "Andre Vangrunderbeek",
@@ -16,6 +22,13 @@ export const reviews: GoogleReview[] = [
       "https://lh3.googleusercontent.com/a/ACg8ocI7eLhx3fObMIZxUjdrbc0vcFOyJuCHawsyYfNDpoTpGUTo0Q=w72-h72-p-rp-mo-br100",
     rating: 5,
     text: "Très bonne entreprise : bon dialogue avec nous avant, pendant et après le chantier, prix corrects, exécution soignée, date de début de chantier respectée de même que les délais.",
+  },
+  {
+    authorName: "Thomas Dorchain",
+    authorPhotoUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocJ6osrFpIaUQuw2V4wlWBnAxfewmlGKUzPzTI32eFeRJGxJb6I=w72-h72-p-rp-mo-ba12-br100",
+    rating: 5,
+    text: "Nous avons fait appel à M.A.CAR pour réaliser l'isolation de notre façade et la rénovation d'une chambre.\nLe travail a été fort bien réalisé dans les 2 cas. Les patrons sont à l'écoute, facilement joignable et de bons conseils. Ils sont à la recherche de la meilleure solution pour les clients et pas pour leur propre profit. En cas de pépin sur le chantier, on est averti, consulté et une solution est toujours trouvée. Les ouvriers sont très respectueux et travaillent comme s'il s'agissait de leur propre maison. Notre entourage fait d'ailleurs appel à eux et expriment la même satisfaction.\nJe les conseils les yeux fermés\nEncore merci à eux",
   },
   {
     authorName: "Quentin Gontier",

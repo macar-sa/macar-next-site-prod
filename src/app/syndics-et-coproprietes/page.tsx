@@ -10,8 +10,10 @@ import StepsWithPhoto, { type Step } from "@/app/_components/StepsWithPhoto";
 import { MainHeading, SecondHeading } from "@/app/_components/textStyles";
 import { ButtonLink, TextLink } from "@/app/_components/links";
 import { CallButton } from "@/app/_components/CallButton";
+import ClientQuotes from "@/app/_components/ClientQuotes";
 import QuoteSection from "@/app/_components/QuoteSection";
 import { Breadcrumbs } from "@/app/_components/jsonld";
+import { syndicsQuotes } from "@/data/reviewQuotes";
 import { LOCAL_BUSINESS_ID } from "@/lib/seo/localBusiness";
 import { pageOpenGraph } from "@/lib/seo/openGraph";
 
@@ -200,6 +202,8 @@ export default function SyndicsPage() {
           </SecondHeading>
           <IconCards items={quoteFacts} />
         </Screen>
+
+        <ClientQuotes quotes={syndicsQuotes} />
 
         <QuoteSection intro="Décrivez l'immeuble et les travaux dans le formulaire, nous revenons vers vous pour en parler." />
 

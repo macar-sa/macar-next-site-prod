@@ -87,7 +87,7 @@ test("photos chargées, note Google", async ({ page }) => {
     await expect(photo).toHaveAttribute("alt", /.{20,}/);
     await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator("main").getByRole("link", { name: "Note 5,0 sur 5, 20 avis Google" })).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Note 5,0 sur 5, 21 avis Google" })).toBeVisible();
 });
 
 for (const from of ["/", "/services", "/about", "/services/toiture", "/services/renovation", "/services/plomberie", "/services/electricite"]) {
