@@ -9,6 +9,7 @@ import { services, type ServiceItem } from "@/lib/services";
 import { pickZones } from "@/lib/seo/communes";
 import { LOCAL_BUSINESS_ID, serviceId } from "@/lib/seo/localBusiness";
 import QuoteSection from "./QuoteSection";
+import { LeakPageLink } from "./LeakPageLink";
 import { CallButton } from "./CallButton";
 
 const baseUrl = "https://www.macar.be";
@@ -103,6 +104,9 @@ export default function ServiceDetailBody({
             <p className="mt-6 text-sm text-muted">
               Vous gérez un immeuble ? Voir nos{" "}
               <TextLink underline href="/syndics-et-coproprietes">travaux pour syndics et copropriétés</TextLink>.
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              <LeakPageLink />
             </p>
           </div>
         </Screen>

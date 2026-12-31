@@ -17,6 +17,7 @@ export const PAGES = [
   { slug: "politique-confidentialite", path: "/politique-confidentialite" },
   { slug: "politique-cookies", path: "/politique-cookies" },
   { slug: "syndics", path: "/syndics-et-coproprietes" },
+  { slug: "fuites", path: "/fuites-et-degats-des-eaux" },
   { slug: "zones", path: "/zones" },
   { slug: "zones-uccle", path: "/zones/uccle" },
   { slug: "zones-bruxelles-ville", path: "/zones/bruxelles-ville" },

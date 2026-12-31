@@ -3,6 +3,7 @@ import { pageOpenGraph } from "@/lib/seo/openGraph";
 import Screen from "../_components/screen";
 import { MainHeading } from "../_components/textStyles";
 import { ButtonLink, TextLink } from "../_components/links";
+import { LeakPageLink } from "../_components/LeakPageLink";
 import { ServiceCard } from "../_components/ServiceCard";
 import { Breadcrumbs } from "../_components/jsonld";
 import { services } from "@/lib/services";
@@ -115,6 +116,9 @@ export default function ServicesIndexPage() {
             <p className="mt-2 text-sm text-muted">
               Vous gérez un immeuble ? Voir nos{" "}
               <TextLink underline href="/syndics-et-coproprietes">travaux pour syndics et copropriétés</TextLink>.
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              <LeakPageLink />
             </p>
           </div>
         </Screen>
