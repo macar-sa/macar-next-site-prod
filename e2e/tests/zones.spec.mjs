@@ -191,7 +191,7 @@ test("/zones : Laeken à part des 19 communes", async ({ page }) => {
 test("photo et note Google en haut d'une page de commune", async ({ page }) => {
   await open(page, "/zones/uccle");
   const hero = page.locator("main section").first();
-  await expect(hero.getByRole("link", { name: "Note 5,0 sur 5, 20 avis Google" })).toBeVisible();
+  await expect(hero.getByRole("link", { name: "Note 5,0 sur 5, 21 avis Google" })).toBeVisible();
   const photo = hero.locator("img");
   await expect(photo).toHaveAttribute("alt", /.{20,}/);
   await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);

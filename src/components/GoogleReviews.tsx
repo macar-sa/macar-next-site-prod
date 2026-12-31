@@ -2,27 +2,15 @@
 
 import { Avatar, Button, Card, ScrollShadow } from "@heroui/react";
 import { SecondHeading, P } from "@/app/_components/textStyles";
-import { Star, ChevronDown, ChevronUp, ChevronRight } from "lucide-react";
+import { ButtonLink } from "@/app/_components/links";
+import { Stars } from "@/app/_components/Stars";
+import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { useRef, useState, useEffect, useCallback, type FocusEvent } from "react";
 import { useReducedMotion } from "framer-motion";
-import { reviews, type GoogleReview } from "@/data/reviews";
+import { GOOGLE_REVIEWS_URL, GOOGLE_WRITE_REVIEW_URL, reviews, type GoogleReview } from "@/data/reviews";
 
 // Auto-scroll speed: 1 px every 30 ms, as before, now driven by requestAnimationFrame.
 const CAROUSEL_SPEED_PX_PER_MS = 1 / 30;
-
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <span className="flex items-center gap-0.5" role="img" aria-label={`${rating} étoiles`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className={`w-3.5 h-3.5 ${i < rating ? "fill-amber-400 text-amber-400" : "text-separator"}`}
-          aria-hidden
-        />
-      ))}
-    </span>
-  );
-}
 
 const CARD_BODY_HEIGHT = "10rem"; /* hauteur fixe pour éviter le déplacement au "Voir plus" */
 
@@ -65,7 +53,7 @@ function ReviewCard({ review, expanded, onToggle }: { review: GoogleReview; expa
           </Avatar>
           <div className="flex flex-col min-w-0">
             <p className="font-semibold text-foreground text-sm truncate">{review.authorName}</p>
-            <StarRating rating={review.rating} />
+            <Stars rating={review.rating} />
           </div>
         </div>
       </Card.Header>
@@ -196,10 +184,16 @@ export default function GoogleReviews() {
             />
           ))}
         </ScrollShadow>
-        <p className="mt-2 text-right text-sm text-muted flex items-center justify-end gap-1">
-          <span>Plus d&apos;avis</span>
-          <ChevronRight className="w-4 h-4 text-accent" aria-hidden />
-        </p>
+        <div className="mt-4 flex flex-wrap gap-4">
+          <ButtonLink href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" variant="tertiary">
+            Voir tous les avis sur Google
+            <ExternalLink aria-hidden />
+          </ButtonLink>
+          <ButtonLink href={GOOGLE_WRITE_REVIEW_URL} target="_blank" rel="noopener noreferrer" variant="tertiary">
+            Laisser un avis
+            <ExternalLink aria-hidden />
+          </ButtonLink>
+        </div>
       </div>
     </div>
   );

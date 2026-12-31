@@ -99,22 +99,23 @@ test.describe("avis à jour", () => {
     await open(page, "/");
   });
 
-  // The count follows the Google Business Profile (20 reviews on 2026-11-23).
-  test("les nouveaux avis sont dans le carrousel et le compteur affiche 20 avis", async ({ page }) => {
+  // The count follows the Google Business Profile (21 reviews on 2026-12-31).
+  test("les nouveaux avis sont dans le carrousel et le compteur affiche 21 avis", async ({ page }) => {
     const cards = page.locator('#reviews [data-slot="card"]');
     await expect(cards.filter({ hasText: "Cathe" })).toContainText("le suivi après les travaux");
     await expect(cards.filter({ hasText: "Safdar Butt" })).toHaveCount(1);
     await expect(cards.filter({ hasText: "Carole Jenner" })).toContainText("fenêtres doubles et triples");
-    await expect(page.getByText("· 20 avis Google")).toBeVisible();
+    await expect(page.getByText("· 21 avis Google")).toBeVisible();
   });
 
-  // Latest reviews on Google Maps, read on 2026-11-23, shown first.
+  // Latest reviews on Google Maps, read on 2026-12-31, shown first.
   test("les trois derniers avis Google ouvrent le carrousel", async ({ page }) => {
     const cards = page.locator('#reviews [data-slot="card"]');
     await expect(cards.nth(0)).toContainText("Andre Vangrunderbeek");
-    await expect(cards.nth(1)).toContainText("Quentin Gontier");
-    await expect(cards.nth(2)).toContainText("Jean-Marc blois");
-    await expect(cards).toHaveCount(15);
+    await expect(cards.nth(1)).toContainText("Thomas Dorchain");
+    await expect(cards.nth(1)).toContainText("l'isolation de notre façade");
+    await expect(cards.nth(2)).toContainText("Quentin Gontier");
+    await expect(cards).toHaveCount(16);
   });
 
   test("pas de date relative figée sur les cartes", async ({ page }) => {
@@ -194,5 +195,59 @@ for (const width of [1440, 375]) {
       })
       .map((el) => el.querySelector("p")?.textContent));
     expect(missing).toEqual([]);
+  });
+}
+
+// Spec 2026-12-31: links to the Google listing. No click: external requests are blocked.
+const PLACE_ID = "ChIJBfcpkLfDw0cRc8LmLsPCPfg";
+test("accueil : voir tous les avis et laisser un avis sur Google", async ({ page, context, baseURL }) => {
+  await prepare(context, baseURL);
+  await open(page, "/");
+  const all = page.locator("#reviews").getByRole("link", { name: "Voir tous les avis sur Google" });
+  const write = page.locator("#reviews").getByRole("link", { name: "Laisser un avis" });
+  await expect(all).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/place\/.*0x47c3c3b79029f705:0xf83dc2c32ee6c273.*!9m1!1b1/);
+  await expect(write).toHaveAttribute("href", `https://search.google.com/local/writereview?placeid=${PLACE_ID}`);
+  for (const link of [all, write]) {
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+  }
+  await expect(page.locator("#reviews")).not.toContainText("Plus d'avis");
+});
+
+test("un avis traduit par Google est signalé", async ({ page, context, baseURL }) => {
+  await prepare(context, baseURL);
+  await open(page, "/fuites-et-degats-des-eaux");
+  await expect(page.locator('[data-slot="card"]').filter({ hasText: "Gym Byke" })).toContainText("(traduit de l'italien)");
+  // A cut passage says so: the end of this review is left out, not its beginning.
+  await expect(page.locator("blockquote").filter({ hasText: "courtier d'assurances" })).toHaveText(/^«\sUne équipe.+\[…\]\s»$/s);
+});
+
+const QUOTES = {
+  "/services/toiture": ["Max Jauniaux", "Nathalie Claus", "Andre Vangrunderbeek"],
+  "/services/plomberie": ["anne-marie knaepen", "Cathe", "Quentin Gontier"],
+  "/services/electricite": ["Cathe", "Quentin Gontier", "Andre Vangrunderbeek"],
+  "/services/renovation": ["Thomas Dorchain", "Cathe", "Carole Jenner"],
+  "/syndics-et-coproprietes": ["Andre Vangrunderbeek", "Quentin Gontier", "Nathalie Claus"],
+  "/fuites-et-degats-des-eaux": ["Nathalie Claus", "Max Jauniaux", "Gym Byke"],
+};
+for (const [path, names] of Object.entries(QUOTES)) {
+  test(`${path} : trois avis de clients avant le formulaire`, async ({ page, context, baseURL }) => {
+    await prepare(context, baseURL);
+    await open(page, path);
+    const block = page.locator("main section").filter({ has: page.getByRole("heading", { level: 2, name: "Ce que disent nos clients" }) });
+    await expect(block).toBeVisible();
+    const cards = block.locator('[data-slot="card"]');
+    await expect(cards).toHaveCount(3);
+    for (const [i, name] of names.entries()) {
+      await expect(cards.nth(i)).toContainText(name);
+      await expect(cards.nth(i).locator("blockquote")).toHaveText(/^«\s.+\s»$/s);
+      await expect(cards.nth(i).getByRole("img", { name: "5 étoiles" })).toBeVisible();
+    }
+    await expect(block.getByRole("link", { name: "Voir tous les avis sur Google" })).toBeVisible();
+    // Profile photos, loaded from Google, stay on the home page.
+    await expect(block.locator("img")).toHaveCount(0);
+    const before = await block.evaluate((el) => !!(el.compareDocumentPosition(document.querySelector("#contact")) & Node.DOCUMENT_POSITION_FOLLOWING));
+    expect(before).toBe(true);
   });
 }

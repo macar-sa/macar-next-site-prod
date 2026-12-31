@@ -11,7 +11,7 @@ export function serviceId(id: string): string {
 // Single source of truth for the aggregate rating shown in the JSON-LD,
 // the Review schema in page.tsx, and the rating badge in the hero.
 // Update these two numbers when refreshing with real Google Business Profile totals.
-export const RATING = { value: "5.0", count: 20 } as const;
+export const RATING = { value: "5.0", count: 21 } as const;
 
 export const localBusinessJsonLd = {
   "@context": "https://schema.org",
